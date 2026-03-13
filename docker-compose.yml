@@ -1,0 +1,135 @@
+services:
+  # ============================================
+  # FastAPI Web Application (Main Service)
+  # ============================================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jarvis-api
+    ports:
+      - "9992:9992"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - CHROMA_PERSIST_DIR=/app/data/chroma
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      redis:
+        condition: service_started
+      ollama:
+        condition: service_started
+    command: uvicorn src.main:app --host 0.0.0.0 --port 9992
+    networks:
+      - jarvis-network
+    restart: unless-stopped
+
+  # ============================================
+  # Redis (Celery broker & result backend)
+  # ============================================
+  redis:
+    image: redis:7-alpine
+    container_name: jarvis-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - jarvis-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ============================================
+  # Celery Worker (Background tasks)
+  # ============================================
+  celery-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jarvis-celery-worker
+    command: celery -A src.celery_app worker --loglevel=info
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - CHROMA_PERSIST_DIR=/app/data/chroma
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_started
+    networks:
+      - jarvis-network
+    restart: unless-stopped
+
+  # ============================================
+  # Celery Beat (Scheduled tasks)
+  # ============================================
+  celery-beat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jarvis-celery-beat
+    command: celery -A src.celery_app beat --loglevel=info
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - jarvis-network
+    restart: unless-stopped
+
+  # ============================================
+  # Ollama (Local LLM - Llama 3, Mistral, etc.)
+  # ============================================
+  ollama:
+    image: ollama/ollama:latest
+    container_name: jarvis-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - jarvis-network
+    restart: unless-stopped
+    # Uncomment to auto-pull a model on first run:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # ============================================
+  # ChromaDB (Optional: run as separate service if needed)
+  # For now, ChromaDB runs in-process with the API
+  # ============================================
+  # chromadb:
+  #   image: chromadb/chroma:latest
+  #   container_name: jarvis-chromadb
+  #   ports:
+  #     - "8000:8000"
+  #   volumes:
+  #     - chroma-data:/chroma/chroma
+  #   networks:
+  #     - jarvis-network
+  #   restart: unless-stopped
+
+volumes:
+  redis-data:
+  ollama-data:
+  # chroma-data:
+
+networks:
+  jarvis-network:
+    driver: bridge
