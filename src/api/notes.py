@@ -1,0 +1,32 @@
+"""Notes / Obsidian sync endpoints."""
+
+from fastapi import APIRouter
+from pydantic import BaseModel
+
+from src.tasks.notes_tasks import sync_obsidian_notes
+
+router = APIRouter()
+
+
+class SyncRequest(BaseModel):
+    """Optional vault path override."""
+
+    vault_path: str | None = None
+
+
+@router.post("/sync")
+def trigger_notes_sync(body: SyncRequest = SyncRequest()):
+    """Trigger Obsidian notes sync to vector store (runs in background)."""
+    vault_path = body.vault_path
+    task = sync_obsidian_notes.delay(vault_path=vault_path)
+    return {"status": "started", "task_id": task.id}
+
+
+@router.post("/sync/now")
+def trigger_notes_sync_now(body: SyncRequest = SyncRequest()):
+    """Trigger Obsidian notes sync and wait for result."""
+    from src.application.notes_sync_service import sync_obsidian_to_vector_store
+
+    vault_path = body.vault_path
+    result = sync_obsidian_to_vector_store(vault_path=vault_path)
+    return result

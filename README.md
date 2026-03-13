@@ -91,8 +91,22 @@ Jarvis/
 
 ---
 
+## Notes_Agent (Obsidian)
+
+O vault padrão é `./data/obsidian_vault`. Para usar seu vault do Obsidian:
+
+1. Aponte `OBSIDIAN_VAULT_PATH` no `.env` para o caminho do seu vault
+2. Ou monte o volume no `docker-compose.yml` (ex.: `./meu_vault:/app/data/obsidian_vault`)
+
+### Embeddings (obrigatório)
+
+Para indexar no ChromaDB, baixe o modelo de embeddings no Ollama:
+
+```bash
+docker exec jarvis-ollama ollama pull nomic-embed-text
+```
+
 ## Próximos Passos
 
-1. Implementar o primeiro módulo (ex.: Notes_Agent)
-2. Configurar ChromaDB e embeddings
-3. Integrar rotinas Celery com os agentes
+1. Implementar GLPI_Agent
+2. Integrar SEI_Agent e Email_Agent

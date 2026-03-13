@@ -21,9 +21,10 @@ redis==5.2.1
 playwright==1.49.1
 python-dotenv==1.0.1
 httpx==0.27.2
-icalendar==5.0.11
+icalendar==5.0.13
 icalevents==0.1.28
 
 # Utilities
 pydantic==2.10.2
 pydantic-settings==2.6.1
+python-frontmatter==1.1.0

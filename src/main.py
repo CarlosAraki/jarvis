@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.config import Settings
-from src.api import health, webhooks
+from src.api import health, notes, webhooks
 
 settings = Settings()
 
@@ -26,6 +26,7 @@ app.add_middleware(
 
 # Routers
 app.include_router(health.router, prefix="/health", tags=["Health"])
+app.include_router(notes.router, prefix="/notes", tags=["Notes"])
 app.include_router(webhooks.router, prefix="/webhooks", tags=["Webhooks"])
 
 
