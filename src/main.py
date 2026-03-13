@@ -1,10 +1,13 @@
 """Project Jarvis - FastAPI Application Entry Point."""
 
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
+from src.api import health, notes, status, webhooks
 from src.config import Settings
-from src.api import health, notes, webhooks
 
 settings = Settings()
 
@@ -26,8 +29,16 @@ app.add_middleware(
 
 # Routers
 app.include_router(health.router, prefix="/health", tags=["Health"])
+app.include_router(status.router, prefix="/api/status", tags=["Status"])
 app.include_router(notes.router, prefix="/notes", tags=["Notes"])
 app.include_router(webhooks.router, prefix="/webhooks", tags=["Webhooks"])
+
+
+@app.get("/dashboard")
+def dashboard():
+    """Serve the status dashboard."""
+    path = Path(__file__).parent.parent / "static" / "dashboard.html"
+    return FileResponse(path)
 
 
 @app.get("/")
@@ -38,4 +49,5 @@ def root():
         "status": "operational",
         "docs": "/docs",
         "health": "/health",
+        "dashboard": "/dashboard",
     }

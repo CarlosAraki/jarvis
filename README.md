@@ -53,6 +53,7 @@ docker exec jarvis-ollama ollama pull llama3.2
 ```
 
 - **API FastAPI:** http://localhost:9992
+- **Dashboard:** http://localhost:9992/dashboard
 - **Docs:** http://localhost:9992/docs
 - **Health:** http://localhost:9992/health
 

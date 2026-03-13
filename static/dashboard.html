@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jarvis Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --up: #3fb950;
+      --down: #f85149;
+      --accent: #58a6ff;
+      --accent-dim: #388bfd66;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h1::before {
+      content: '';
+      width: 8px;
+      height: 24px;
+      background: linear-gradient(180deg, var(--accent), var(--up));
+      border-radius: 4px;
+    }
+    .refresh {
+      font-family: inherit;
+      font-size: 0.875rem;
+      padding: 0.5rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+    }
+    .refresh:hover { background: #21262d; }
+    .refresh:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      transition: border-color 0.2s;
+    }
+    .card.up { border-left: 4px solid var(--up); }
+    .card.down { border-left: 4px solid var(--down); }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .badge.up { background: var(--up); color: var(--bg); }
+    .badge.down { background: var(--down); color: #fff; }
+    .card-message {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .card-detail {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+    }
+    .error {
+      background: rgba(248, 81, 73, 0.15);
+      border: 1px solid var(--down);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      color: #f85149;
+    }
+    .last-update {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Project Jarvis</h1>
+      <button class="refresh" id="refresh" type="button">
+        <span id="refresh-icon">⟳</span> Atualizar
+      </button>
+    </header>
+    <div id="error" class="error" style="display:none"></div>
+    <div id="grid" class="status-grid"></div>
+    <p class="last-update" id="last-update"></p>
+  </div>
+  <script>
+    const API = window.location.origin + '/api/status';
+    const grid = document.getElementById('grid');
+    const errorEl = document.getElementById('error');
+    const refreshBtn = document.getElementById('refresh');
+    const lastUpdate = document.getElementById('last-update');
+
+    const resources = [
+      { key: 'api', label: 'API', icon: '⚡' },
+      { key: 'redis', label: 'Redis', icon: '📦' },
+      { key: 'ollama', label: 'Ollama (LLM)', icon: '🧠' },
+      { key: 'chromadb', label: 'ChromaDB', icon: '🗄️' },
+    ];
+
+    function render(data) {
+      grid.innerHTML = resources.map(r => {
+        const s = data[r.key] || { status: 'unknown', message: 'N/A' };
+        const up = s.status === 'up';
+        const detail = s.version ? `v${s.version}` : s.collections != null ? `${s.collections} coleções` : '';
+        return `
+          <div class="card ${up ? 'up' : 'down'}">
+            <div class="card-header">
+              <span class="card-title">${r.icon} ${r.label}</span>
+              <span class="badge ${up ? 'up' : 'down'}">${up ? 'Up' : 'Down'}</span>
+            </div>
+            <p class="card-message">${s.message || '-'}</p>
+            ${detail ? `<p class="card-detail">${detail}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.style.display = 'block';
+    }
+    function hideError() {
+      errorEl.style.display = 'none';
+    }
+
+    async function fetchStatus() {
+      refreshBtn.disabled = true;
+      refreshBtn.querySelector('#refresh-icon').style.animation = 'spin 0.5s linear';
+      hideError();
+      try {
+        const res = await fetch(API);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        render(data);
+        lastUpdate.textContent = `Última atualização: ${new Date().toLocaleTimeString('pt-BR')}`;
+      } catch (e) {
+        showError('Não foi possível carregar o status: ' + e.message);
+        grid.innerHTML = '';
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.querySelector('#refresh-icon').style.animation = '';
+      }
+    }
+
+    refreshBtn.addEventListener('click', fetchStatus);
+    fetchStatus();
+    setInterval(fetchStatus, 15000);
+  </script>
+</body>
+</html>
