@@ -12,6 +12,7 @@ langchain-ollama==0.2.0
 
 # Vector Database
 chromadb==0.5.23
+langchain-chroma==0.1.4
 
 # Task Queue & Scheduling
 celery[redis]==5.4.0

@@ -9,12 +9,20 @@ services:
     container_name: jarvis-api
     ports:
       - "9992:9992"
+    env_file:
+      - .env
     environment:
       - REDIS_URL=redis://redis:6379/0
       - OLLAMA_BASE_URL=http://ollama:11434
       - CHROMA_PERSIST_DIR=/app/data/chroma
+      - CHROMA_ANONYMIZED_TELEMETRY=false
+      - EMAIL_IMAP_HOST=${EMAIL_IMAP_HOST:-imap.gmail.com}
+      - EMAIL_IMAP_PORT=${EMAIL_IMAP_PORT:-993}
+      - EMAIL_USER=${EMAIL_USER}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD}
     volumes:
       - ./data:/app/data
+      - /Users/carlosaraki/BackupVault:/app/data/obsidian_vault
     depends_on:
       redis:
         condition: service_started
@@ -52,13 +60,20 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: jarvis-celery-worker
+    env_file:
+      - .env
     command: celery -A src.celery_app worker --loglevel=info
     environment:
       - REDIS_URL=redis://redis:6379/0
       - OLLAMA_BASE_URL=http://ollama:11434
       - CHROMA_PERSIST_DIR=/app/data/chroma
+      - EMAIL_IMAP_HOST=${EMAIL_IMAP_HOST:-imap.gmail.com}
+      - EMAIL_IMAP_PORT=${EMAIL_IMAP_PORT:-993}
+      - EMAIL_USER=${EMAIL_USER}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD}
     volumes:
       - ./data:/app/data
+      - /Users/carlosaraki/BackupVault:/app/data/obsidian_vault
     depends_on:
       redis:
         condition: service_healthy
@@ -76,6 +91,8 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: jarvis-celery-beat
+    env_file:
+      - .env
     command: celery -A src.celery_app beat --loglevel=info
     environment:
       - REDIS_URL=redis://redis:6379/0

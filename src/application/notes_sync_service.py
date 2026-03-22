@@ -1,12 +1,17 @@
-"""Notes sync use case - Obsidian vault to ChromaDB."""
+"""Notes sync use case - Obsidian vault to ChromaDB (store unificado)."""
 
 import asyncio
+import hashlib
 from datetime import date, datetime
 from pathlib import Path
 
 from langchain_core.documents import Document
 
 from src.config import Settings
+
+
+def _doc_id(prefix: str, key: str) -> str:
+    return hashlib.sha256(f"{prefix}:{key}".encode()).hexdigest()[:20]
 
 
 def _sanitize_metadata(metadata: dict) -> dict:
@@ -24,12 +29,13 @@ def _sanitize_metadata(metadata: dict) -> dict:
         else:
             out[k] = str(v)
     return out
+from src.application.unified_store import UNIFIED_COLLECTION
 from src.infrastructure.vector_store import add_documents
 from src.integrations.notes_agent import NotesAgent
 
 settings = Settings()
 
-NOTES_COLLECTION = "jarvis_notes"
+NOTES_COLLECTION = UNIFIED_COLLECTION  # Store unificado
 
 
 def sync_obsidian_to_vector_store(vault_path: str | Path | None = None) -> dict[str, int]:
@@ -58,13 +64,11 @@ def sync_obsidian_to_vector_store(vault_path: str | Path | None = None) -> dict[
                 parsed = agent.parse_markdown(filepath)
                 if not parsed.get("content"):
                     continue
+                meta = _sanitize_metadata({**parsed["metadata"], "source": "obsidian"})
                 docs.append(
-                    Document(
-                        page_content=parsed["content"],
-                        metadata=_sanitize_metadata(parsed["metadata"]),
-                    )
+                    Document(page_content=parsed["content"], metadata=meta)
                 )
-                ids.append(parsed["doc_id"])
+                ids.append(_doc_id("obsidian", parsed["doc_id"]))
             except Exception:
                 errors += 1
 

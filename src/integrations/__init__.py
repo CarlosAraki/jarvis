@@ -1,1 +1,1 @@
-"""Integration agents - GLPI, SEI, Email, Notes, WhatsApp, Calendar."""
+"""Integration agents - GLPI, SEI, Email, Notes, Telegram, Calendar."""

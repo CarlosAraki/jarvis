@@ -7,7 +7,7 @@ O Jarvis segue **Clean Architecture** com agentes desacoplados e orquestração 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        API Layer (FastAPI)                       │
-│  /health  /webhooks/whatsapp  /api/...                           │
+│  /health  /webhooks/telegram  /api/...                           │
 └─────────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
@@ -22,7 +22,7 @@ O Jarvis segue **Clean Architecture** com agentes desacoplados e orquestração 
 │ Integrations  │         │ Infrastructure  │         │ Celery Tasks    │
 │ GLPI | SEI    │         │ LLM (Ollama)    │         │ (Background)    │
 │ Email| Notes  │         │ Vector (Chroma) │         │ Beat (Schedule) │
-│ WhatsApp|Cal  │         │                 │         │                 │
+│ Telegram|Cal │         │                 │         │                 │
 └───────────────┘         └─────────────────┘         └─────────────────┘
         │                           │                           │
         └───────────────────────────┼───────────────────────────┘

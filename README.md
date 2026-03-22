@@ -25,9 +25,9 @@ O Jarvis é o cérebro central das operações: lê dados de múltiplas fontes, 
 |---------------|-------------------------------------------------|
 | **GLPI_Agent**| API REST — chamados, SLAs, atualização status  |
 | **SEI_Agent** | Playwright — automação web, caixa, PDFs        |
-| **Email_Agent**| IMAP — monitorar caixa, filtrar urgências     |
+| **Email_Agent**| IMAP/SMTP — monitorar caixa, enviar alertas  |
 | **Notes_Agent**| Diretório local — parse Markdown (Obsidian)   |
-| **WhatsApp_Agent**| Webhook — receber comandos, enviar alertas |
+| **Telegram_Agent** | Bot — receber comandos, enviar alertas |
 | **Calendar_Agent**| .ics/CalDAV — leitura de eventos            |
 
 ---
@@ -86,7 +86,7 @@ Jarvis/
     ├── api/              # Endpoints
     ├── domain/           # Entidades e contratos
     ├── infrastructure/   # LLM, vector store
-    ├── integrations/     # Agentes (GLPI, SEI, Email, Notes, WhatsApp, Calendar)
+    ├── integrations/     # Agentes (GLPI, SEI, Email, Notes, Telegram, Calendar)
     └── tasks/            # Celery tasks
 ```
 
@@ -107,7 +107,38 @@ Para indexar no ChromaDB, baixe o modelo de embeddings no Ollama:
 docker exec jarvis-ollama ollama pull nomic-embed-text
 ```
 
+## Telegram Bot
+
+1. Crie um bot em [@BotFather](https://t.me/BotFather) e obtenha o token
+2. Configure `TELEGRAM_BOT_TOKEN` no `.env`
+3. Registre o webhook (substitua pela URL pública e porta exposta):
+
+```bash
+curl -X POST "http://localhost:9992/webhooks/telegram/set-webhook" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://SEU_DOMINIO/webhooks/telegram"}'
+```
+
+Comandos: `/start`, `/help`, `/status`
+
+## Email (IMAP + SMTP)
+
+- **IMAP**: leitura (imap.gmail.com:993)
+- **SMTP**: envio (smtp.gmail.com:465 ou 587)
+- Gmail: use senha de app em vez da senha normal
+
+## SEI
+
+- `SEI_ORGANIZATION`: valor do `<option value="X">` (ex: "8" para HMMG)
+- Para Playwright em Docker: adicione `playwright install chromium` no Dockerfile
+
+## GLPI
+
+- **Basic Auth**: `GLPI_USER` + `GLPI_PASSWORD` (como no Postman)
+- **Alternativo**: `GLPI_APP_TOKEN` + `GLPI_USER_TOKEN`
+- Endpoints: `GET /glpi/ticket/{id}`, `GET /glpi/tickets/open`
+- Se o GLPI estiver em rede interna (`centralrmg.hmmg.local`), o container precisa acessá-lo. Em redes corporativas, use `network_mode: host` ou `extra_hosts` no docker-compose.
+
 ## Próximos Passos
 
-1. Implementar GLPI_Agent
-2. Integrar SEI_Agent e Email_Agent
+1. Implementar alertas proativos com base em chamados GLPI

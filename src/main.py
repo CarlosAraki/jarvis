@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
-from src.api import health, notes, status, webhooks
+from src.api import email, glpi, health, notes, search, status, webhooks
 from src.config import Settings
 
 settings = Settings()
@@ -31,6 +31,9 @@ app.add_middleware(
 app.include_router(health.router, prefix="/health", tags=["Health"])
 app.include_router(status.router, prefix="/api/status", tags=["Status"])
 app.include_router(notes.router, prefix="/notes", tags=["Notes"])
+app.include_router(email.router, prefix="/email", tags=["Email"])
+app.include_router(glpi.router, prefix="/glpi", tags=["GLPI"])
+app.include_router(search.router, prefix="/search", tags=["Search & Alerts"])
 app.include_router(webhooks.router, prefix="/webhooks", tags=["Webhooks"])
 
 

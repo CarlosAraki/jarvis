@@ -1,15 +1,17 @@
 """Vector store infrastructure - ChromaDB with Ollama embeddings."""
 
+import warnings
 from pathlib import Path
-from typing import Any
 
 import chromadb
 from chromadb.config import Settings as ChromaSettings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_ollama import OllamaEmbeddings
 
 from src.config import Settings
+
+warnings.filterwarnings("ignore", category=DeprecationWarning, module="langchain.*")
 
 settings = Settings()
 Path(settings.chroma_persist_dir).mkdir(parents=True, exist_ok=True)
@@ -52,7 +54,22 @@ def add_documents(
     return vs.add_documents(docs, ids=ids)
 
 
-def similarity_search(query: str, k: int = 5, collection_name: str = "jarvis_docs") -> list[Document]:
-    """Search for similar documents."""
+def similarity_search(
+    query: str,
+    k: int = 10,
+    collection_name: str = "jarvis_docs",
+    source_filter: str | None = None,
+) -> list[Document]:
+    """Busca semântica. source_filter: obsidian, glpi, email, sei ou None para todos."""
     vs = get_vector_store(collection_name)
-    return vs.similarity_search(query, k=k)
+    coll = _client.get_or_create_collection(name=collection_name)
+    n = coll.count()
+    k_actual = min(k, n) if n > 0 else 0
+    if k_actual == 0:
+        return []
+    if source_filter:
+        results = vs.similarity_search(
+            query, k=min(k_actual * 3, n), filter={"source": source_filter}
+        )
+        return results[:k]
+    return vs.similarity_search(query, k=k_actual)

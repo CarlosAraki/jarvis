@@ -27,16 +27,12 @@
       min-height: 100vh;
       line-height: 1.5;
     }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem; }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
     }
@@ -54,7 +50,7 @@
       background: linear-gradient(180deg, var(--accent), var(--up));
       border-radius: 4px;
     }
-    .refresh {
+    .btn {
       font-family: inherit;
       font-size: 0.875rem;
       padding: 0.5rem 1rem;
@@ -63,13 +59,27 @@
       color: var(--text);
       border-radius: 6px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
       transition: background 0.2s;
     }
-    .refresh:hover { background: #21262d; }
-    .refresh:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:hover { background: #21262d; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .btn-primary:hover:not(:disabled) { background: #4d9fff; }
+
+    /* About */
+    .about {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .about h2 { font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--accent); }
+    .about p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .about ul { margin: 0.5rem 0 0 1.25rem; font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Status grid */
+    .section-title { font-size: 1rem; margin: 1.5rem 0 1rem; color: var(--text-muted); }
     .status-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -90,10 +100,7 @@
       justify-content: space-between;
       margin-bottom: 0.75rem;
     }
-    .card-title {
-      font-size: 1rem;
-      font-weight: 600;
-    }
+    .card-title { font-size: 1rem; font-weight: 600; }
     .badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
@@ -104,19 +111,53 @@
     }
     .badge.up { background: var(--up); color: var(--bg); }
     .badge.down { background: var(--down); color: #fff; }
-    .card-message {
+    .card-message { font-size: 0.875rem; color: var(--text-muted); }
+    .card-detail { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+    /* Test panel */
+    .test-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    .test-panel h2 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--accent); }
+    .test-block {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .test-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .test-block h3 { font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted); }
+    .test-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .summary-result { white-space: pre-wrap; }
+    .summary-sources { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); }
+    .test-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .test-row input {
+      padding: 0.5rem 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
       font-size: 0.875rem;
-      color: var(--text-muted);
+      min-width: 200px;
     }
-    .card-detail {
-      font-size: 0.75rem;
-      color: var(--text-muted);
+    .test-row input::placeholder { color: var(--text-muted); }
+    .test-result {
       margin-top: 0.5rem;
-    }
-    .loading {
-      text-align: center;
-      padding: 2rem;
-      color: var(--text-muted);
+      padding: 0.75rem;
+      background: var(--bg);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-all;
     }
     .error {
       background: rgba(248, 81, 73, 0.15);
@@ -126,27 +167,201 @@
       margin-bottom: 1rem;
       color: #f85149;
     }
-    .last-update {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 1rem;
+    .last-update { font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem; }
+
+    /* Agenda & Checklist */
+    .agenda-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 2rem;
     }
+    .agenda-section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .agenda-desc { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .agenda-actions { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .agenda-updated { font-size: 0.75rem; color: var(--text-muted); }
+    .agenda-empty { font-size: 0.9rem; color: var(--text-muted); padding: 1rem; font-style: italic; }
+    .agenda-block {
+      margin-bottom: 1.5rem;
+    }
+    .agenda-block:last-of-type { margin-bottom: 0; }
+    .agenda-block h3 {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+    .checklist {
+      list-style: none;
+    }
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .checklist li:last-child { border-bottom: 0; }
+    .checklist li.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--up);
+      cursor: pointer;
+    }
+    .checklist .item-text { flex: 1; }
+    .checklist .item-remove {
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 0 0.25rem;
+      line-height: 1;
+    }
+    .checklist .item-remove:hover { color: var(--down); }
+    .checklist li.loading { opacity: 0.8; }
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .tag.pessoal { background: var(--accent-dim); color: var(--accent); }
+    .tag.trabalho { background: rgba(63, 185, 80, 0.2); color: var(--up); }
+    .tag.general { background: var(--border); color: var(--text-muted); }
+    .add-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .add-row input, .add-row select {
+      padding: 0.5rem 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.875rem;
+    }
+    .add-row input { flex: 1; min-width: 180px; }
+    .add-row select { min-width: 100px; }
+    .add-row input::placeholder { color: var(--text-muted); }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Project Jarvis</h1>
-      <button class="refresh" id="refresh" type="button">
-        <span id="refresh-icon">⟳</span> Atualizar
-      </button>
+      <button class="btn" id="refresh" type="button">⟳ Atualizar status</button>
     </header>
+
+    <section class="about">
+      <h2>💡 O que é o Project Jarvis?</h2>
+      <p>O Jarvis é um agente de IA <strong>on-premise</strong> para otimizar a gestão e eficiência do setor de TI. Funciona como o cérebro central das operações.</p>
+      <p><strong>Como funciona:</strong></p>
+      <ul>
+        <li>Lê dados de múltiplas fontes (GLPI, SEI, e-mail, Obsidian, calendário)</li>
+        <li>Indexa conteúdo em banco vetorial (ChromaDB) para buscas semânticas</li>
+        <li>Usa LLM local (Ollama) para insights e alertas – sem enviar dados sensíveis para nuvem</li>
+        <li>Dispara rotinas automáticas via Celery (checagem de chamados, sync de notas, e-mail)</li>
+        <li>Recebe comandos e envia alertas via Telegram</li>
+      </ul>
+    </section>
+
+    <h2 class="section-title">Status dos recursos</h2>
     <div id="error" class="error" style="display:none"></div>
     <div id="grid" class="status-grid"></div>
     <p class="last-update" id="last-update"></p>
+
+    <section class="test-panel">
+      <h2>🧪 Painel de testes</h2>
+
+      <div class="test-block">
+        <h3>Notes (Obsidian) – sync para ChromaDB</h3>
+        <div class="test-row">
+          <input type="text" id="vault-path" placeholder="Caminho do vault (opcional)">
+          <button class="btn btn-primary" id="notes-sync-now">Sync agora</button>
+          <button class="btn" id="notes-sync-bg">Sync em background</button>
+        </div>
+        <div class="test-result" id="notes-result" style="display:none"></div>
+      </div>
+
+      <div class="test-block">
+        <h3>Busca unificada com resumo (LLM)</h3>
+        <p class="test-desc">Busca em todas as fontes e gera resumo com localização dos dados. Se vazio, execute o sync.</p>
+        <div class="test-row">
+          <input type="text" id="search-summary-query" placeholder="Ex: David, chamados, processos">
+          <button class="btn btn-primary" id="search-summary-btn">Buscar e resumir</button>
+          <button class="btn" id="search-sync-all">Sync todas as fontes</button>
+        </div>
+        <div class="test-result summary-result" id="search-summary-result" style="display:none"></div>
+      </div>
+
+      <div class="test-block">
+        <h3>Notes – busca semântica (Obsidian)</h3>
+        <div class="test-row">
+          <input type="text" id="search-query" placeholder="Ex: processos de TI, chamados GLPI">
+          <button class="btn btn-primary" id="notes-search">Buscar</button>
+        </div>
+        <div class="test-result" id="search-result" style="display:none"></div>
+      </div>
+
+      <div class="test-block">
+        <h3>GLPI – chamados</h3>
+        <div class="test-row">
+          <input type="number" id="glpi-ticket-id" placeholder="ID do ticket (ex: 34966)">
+          <button class="btn btn-primary" id="glpi-get-ticket">Buscar ticket</button>
+          <button class="btn" id="glpi-open-tickets">Chamados abertos</button>
+        </div>
+        <div class="test-result" id="glpi-result" style="display:none"></div>
+      </div>
+
+      <div class="test-block">
+        <h3>E-mail – processar caixa de entrada</h3>
+        <div class="test-row">
+          <button class="btn btn-primary" id="email-test-now">Testar agora</button>
+          <button class="btn" id="email-test-bg">Em background</button>
+        </div>
+        <div class="test-result" id="email-result" style="display:none"></div>
+      </div>
+
+      <div class="test-block">
+        <h3>Health check</h3>
+        <div class="test-row">
+          <button class="btn" id="health-check">Verificar</button>
+        </div>
+        <div class="test-result" id="health-result" style="display:none"></div>
+      </div>
+    </section>
+
+    <section class="agenda-section">
+      <h2>📋 Recomendações – O que realizar</h2>
+      <p class="agenda-desc">Sugestões geradas a partir da análise dos seus dados (GLPI, SEI, e-mail, Obsidian).</p>
+      <div class="agenda-actions">
+        <button class="btn btn-primary" id="rec-refresh">⟳ Atualizar recomendações</button>
+        <span class="agenda-updated" id="rec-updated"></span>
+      </div>
+      <div class="agenda-block">
+        <h3>Entregas e pendências sugeridas</h3>
+        <ul class="checklist" id="recommendations-list"></ul>
+        <p class="agenda-empty" id="rec-empty" style="display:none">Nenhuma recomendação no momento. Conecte GLPI, SEI, e-mail ou Obsidian e sincronize os dados.</p>
+      </div>
+    </section>
   </div>
   <script>
-    const API = window.location.origin + '/api/status';
+    const BASE = window.location.origin;
     const grid = document.getElementById('grid');
     const errorEl = document.getElementById('error');
     const refreshBtn = document.getElementById('refresh');
@@ -157,13 +372,17 @@
       { key: 'redis', label: 'Redis', icon: '📦' },
       { key: 'ollama', label: 'Ollama (LLM)', icon: '🧠' },
       { key: 'chromadb', label: 'ChromaDB', icon: '🗄️' },
+      { key: 'glpi', label: 'GLPI', icon: '🎫' },
+      { key: 'sei', label: 'SEI', icon: '📋' },
+      { key: 'email', label: 'E-mail', icon: '✉️' },
+      { key: 'obsidian', label: 'Obsidian Vault', icon: '📝' },
     ];
 
     function render(data) {
       grid.innerHTML = resources.map(r => {
         const s = data[r.key] || { status: 'unknown', message: 'N/A' };
         const up = s.status === 'up';
-        const detail = s.version ? `v${s.version}` : s.collections != null ? `${s.collections} coleções` : '';
+        const detail = s.version ? `v${s.version}` : s.collections != null ? `${s.collections} coleções` : s.notes != null ? `${s.notes} notas` : '';
         return `
           <div class="card ${up ? 'up' : 'down'}">
             <div class="card-header">
@@ -185,12 +404,17 @@
       errorEl.style.display = 'none';
     }
 
+    function showResult(elId, data) {
+      const el = document.getElementById(elId);
+      el.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+      el.style.display = 'block';
+    }
+
     async function fetchStatus() {
       refreshBtn.disabled = true;
-      refreshBtn.querySelector('#refresh-icon').style.animation = 'spin 0.5s linear';
       hideError();
       try {
-        const res = await fetch(API);
+        const res = await fetch(BASE + '/api/status');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         render(data);
@@ -200,13 +424,251 @@
         grid.innerHTML = '';
       } finally {
         refreshBtn.disabled = false;
-        refreshBtn.querySelector('#refresh-icon').style.animation = '';
       }
     }
+
+    // Notes sync
+    document.getElementById('notes-sync-now').addEventListener('click', async () => {
+      const btn = document.getElementById('notes-sync-now');
+      const vault = document.getElementById('vault-path').value.trim() || undefined;
+      btn.disabled = true;
+      try {
+        const res = await fetch(BASE + '/notes/sync/now', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ vault_path: vault })
+        });
+        const data = await res.json();
+        showResult('notes-result', data);
+      } catch (e) {
+        showResult('notes-result', 'Erro: ' + e.message);
+      }
+      btn.disabled = false;
+    });
+
+    document.getElementById('notes-sync-bg').addEventListener('click', async () => {
+      const btn = document.getElementById('notes-sync-bg');
+      const vault = document.getElementById('vault-path').value.trim() || undefined;
+      btn.disabled = true;
+      try {
+        const res = await fetch(BASE + '/notes/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ vault_path: vault })
+        });
+        const data = await res.json();
+        showResult('notes-result', data);
+      } catch (e) {
+        showResult('notes-result', 'Erro: ' + e.message);
+      }
+      btn.disabled = false;
+    });
+
+    // Sync todas as fontes (para busca)
+    document.getElementById('search-sync-all').addEventListener('click', async () => {
+      const btn = document.getElementById('search-sync-all');
+      btn.disabled = true;
+      btn.textContent = 'Sincronizando...';
+      try {
+        const res = await fetch(BASE + '/search/sync-all/now', { method: 'POST' });
+        const data = await res.json();
+        document.getElementById('search-summary-result').textContent =
+          'Sync concluído: ' + JSON.stringify(data, null, 2);
+        document.getElementById('search-summary-result').style.display = 'block';
+      } catch (e) {
+        document.getElementById('search-summary-result').textContent = 'Erro: ' + e.message;
+        document.getElementById('search-summary-result').style.display = 'block';
+      }
+      btn.disabled = false;
+      btn.textContent = 'Sync todas as fontes';
+    });
+
+    // Busca unificada com resumo
+    document.getElementById('search-summary-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('search-summary-btn');
+      const q = document.getElementById('search-summary-query').value.trim();
+      if (!q) {
+        showResult('search-summary-result', 'Digite um termo para buscar.');
+        return;
+      }
+      btn.disabled = true;
+      document.getElementById('search-summary-result').textContent = 'Buscando e gerando resumo...';
+      document.getElementById('search-summary-result').style.display = 'block';
+      try {
+        const res = await fetch(BASE + '/search/unified/summary?q=' + encodeURIComponent(q) + '&k=20');
+        const data = await res.json();
+        let out = '📝 RESUMO\n\n' + (data.summary || '(sem resumo)');
+        if (data.sources && data.sources.length) {
+          out += '\n\n--- Fontes consultadas ---\n';
+          data.sources.forEach(s => {
+            out += `• ${s.location}\n`;
+          });
+        }
+        document.getElementById('search-summary-result').textContent = out;
+      } catch (e) {
+        document.getElementById('search-summary-result').textContent = 'Erro: ' + e.message;
+      }
+      btn.disabled = false;
+    });
+
+    // Notes search
+    document.getElementById('notes-search').addEventListener('click', async () => {
+      const btn = document.getElementById('notes-search');
+      const q = document.getElementById('search-query').value.trim();
+      if (!q) {
+        showResult('search-result', 'Digite um termo para buscar.');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await fetch(BASE + '/notes/search?q=' + encodeURIComponent(q) + '&k=5');
+        const data = await res.json();
+        showResult('search-result', data.results?.length ? data : { message: 'Nenhum resultado', results: [] });
+      } catch (e) {
+        showResult('search-result', 'Erro: ' + e.message);
+      }
+      btn.disabled = false;
+    });
+
+    // GLPI test
+    document.getElementById('glpi-get-ticket').addEventListener('click', async () => {
+      const btn = document.getElementById('glpi-get-ticket');
+      const id = document.getElementById('glpi-ticket-id').value.trim();
+      if (!id) { showResult('glpi-result', 'Digite o ID do ticket.'); return; }
+      btn.disabled = true;
+      try {
+        const res = await fetch(BASE + '/glpi/ticket/' + id);
+        const data = await res.json();
+        showResult('glpi-result', res.ok ? data : { error: data.detail || 'Erro' });
+      } catch (e) { showResult('glpi-result', 'Erro: ' + e.message); }
+      btn.disabled = false;
+    });
+    document.getElementById('glpi-open-tickets').addEventListener('click', async () => {
+      const btn = document.getElementById('glpi-open-tickets');
+      btn.disabled = true;
+      try {
+        const res = await fetch(BASE + '/glpi/tickets/open');
+        const data = await res.json();
+        showResult('glpi-result', res.ok ? data : { error: data.detail || 'Erro' });
+      } catch (e) { showResult('glpi-result', 'Erro: ' + e.message); }
+      btn.disabled = false;
+    });
+
+    // Email test
+    document.getElementById('email-test-now').addEventListener('click', async () => {
+      const btn = document.getElementById('email-test-now');
+      btn.disabled = true;
+      try {
+        const res = await fetch(BASE + '/email/test-inbox/now', { method: 'POST' });
+        const data = await res.json();
+        showResult('email-result', data);
+      } catch (e) {
+        showResult('email-result', 'Erro: ' + e.message);
+      }
+      btn.disabled = false;
+    });
+
+    document.getElementById('email-test-bg').addEventListener('click', async () => {
+      const btn = document.getElementById('email-test-bg');
+      btn.disabled = true;
+      try {
+        const res = await fetch(BASE + '/email/test-inbox', { method: 'POST' });
+        const data = await res.json();
+        showResult('email-result', data);
+      } catch (e) {
+        showResult('email-result', 'Erro: ' + e.message);
+      }
+      btn.disabled = false;
+    });
+
+    // Health
+    document.getElementById('health-check').addEventListener('click', async () => {
+      const btn = document.getElementById('health-check');
+      btn.disabled = true;
+      try {
+        const res = await fetch(BASE + '/health');
+        const data = await res.json();
+        showResult('health-result', data);
+      } catch (e) {
+        showResult('health-result', 'Erro: ' + e.message);
+      }
+      btn.disabled = false;
+    });
 
     refreshBtn.addEventListener('click', fetchStatus);
     fetchStatus();
     setInterval(fetchStatus, 15000);
+
+    // Recomendações (API + localStorage para estado "feito")
+    const STORAGE_REC_DONE = 'jarvis_rec_done';
+
+    function loadDoneIds() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(STORAGE_REC_DONE) || '[]'));
+      } catch {
+        return new Set();
+      }
+    }
+    function toggleDone(id, done) {
+      const s = loadDoneIds();
+      if (done) s.add(id); else s.delete(id);
+      localStorage.setItem(STORAGE_REC_DONE, JSON.stringify([...s]));
+    }
+
+    function escapeHtml(s) {
+      const div = document.createElement('div');
+      div.textContent = s || '';
+      return div.innerHTML;
+    }
+
+    async function fetchRecommendations() {
+      const btn = document.getElementById('rec-refresh');
+      const list = document.getElementById('recommendations-list');
+      const empty = document.getElementById('rec-empty');
+      const updated = document.getElementById('rec-updated');
+      btn.disabled = true;
+      list.innerHTML = '<li class="loading">Carregando...</li>';
+      empty.style.display = 'none';
+      try {
+        const res = await fetch(BASE + '/search/recommendations');
+        const data = await res.json();
+        const recs = data.recommendations || [];
+        const doneIds = loadDoneIds();
+
+        if (recs.length === 0) {
+          list.innerHTML = '';
+          empty.style.display = 'block';
+        } else {
+          list.innerHTML = recs.map(r => {
+            const done = doneIds.has(r.id);
+            return `
+              <li class="${done ? 'done' : ''}" data-id="${escapeHtml(r.id)}">
+                <input type="checkbox" ${done ? 'checked' : ''} data-id="${escapeHtml(r.id)}" title="Marcar como feito">
+                <span class="item-text"><span class="tag general" title="Origem: ${escapeHtml(r.source || '?')}">${escapeHtml(r.source || '?')}</span> ${escapeHtml(r.label)}</span>
+              </li>
+            `;
+          }).join('');
+
+          list.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.onclick = () => {
+              const id = cb.dataset.id;
+              toggleDone(id, cb.checked);
+              cb.closest('li').classList.toggle('done', cb.checked);
+            };
+          });
+        }
+        updated.textContent = `Atualizado às ${new Date().toLocaleTimeString('pt-BR')}`;
+      } catch (e) {
+        list.innerHTML = '';
+        empty.textContent = 'Erro ao carregar recomendações: ' + e.message;
+        empty.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('rec-refresh').addEventListener('click', fetchRecommendations);
+    fetchRecommendations();
   </script>
 </body>
 </html>

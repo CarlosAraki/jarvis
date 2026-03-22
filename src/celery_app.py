@@ -15,6 +15,7 @@ app = Celery(
         "src.tasks.glpi_tasks",
         "src.tasks.email_tasks",
         "src.tasks.notes_tasks",
+        "src.tasks.unified_tasks",
     ],
 )
 
@@ -34,6 +35,14 @@ app.conf.beat_schedule = {
     },
     "sync-notes-to-vector-db": {
         "task": "src.tasks.notes_tasks.sync_obsidian_notes",
-        "schedule": crontab(minute="*/30"),  # Every 30 minutes
+        "schedule": crontab(minute="*/30"),
+    },
+    "sync-all-sources": {
+        "task": "src.tasks.unified_tasks.sync_all_sources",
+        "schedule": crontab(minute="*/20"),  # Cada 20 min
+    },
+    "collect-alerts": {
+        "task": "src.tasks.unified_tasks.collect_proactive_alerts",
+        "schedule": crontab(minute="*/15"),
     },
 }

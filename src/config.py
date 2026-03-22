@@ -35,22 +35,34 @@ class Settings(BaseSettings):
     # Obsidian / Notes
     obsidian_vault_path: str = "./data/obsidian_vault"
 
-    # GLPI
+    # GLPI (Basic auth: user + password | alternativo: app_token + user_token)
     glpi_base_url: str = ""
+    glpi_user: str = ""
+    glpi_password: str = ""
     glpi_app_token: str = ""
     glpi_user_token: str = ""
+    glpi_ticket_filter: str = "1822"  # IDs separados por vírgula; vazio = todos
 
-    # Email
+    def glpi_allowed_ticket_ids(self) -> set[str] | None:
+        """IDs permitidos (filtro). None = sem filtro."""
+        if not (s := (self.glpi_ticket_filter or "").strip()):
+            return None
+        return {x.strip() for x in s.split(",") if x.strip()}
+
+    # Email - IMAP (leitura) e SMTP (envio)
     email_imap_host: str = ""
     email_imap_port: int = 993
+    email_smtp_host: str = ""
+    email_smtp_port: int = 465
     email_user: str = ""
     email_password: str = ""
+    email_use_tls: bool = True  # True para porta 587, False para 465 (SSL)
 
-    # SEI
+    # SEI (Web automation)
     sei_base_url: str = ""
     sei_user: str = ""
     sei_password: str = ""
+    sei_organization: str = ""  # Valor do select selOrgao (ex: "8" para HMMG)
 
-    # WhatsApp
-    whatsapp_webhook_verify_token: str = ""
-    whatsapp_access_token: str = ""
+    # Telegram Bot
+    telegram_bot_token: str = ""
